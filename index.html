@@ -727,7 +727,7 @@ Anything else:</div>
 var RSVP_FORM_URL = "https://docs.google.com/forms/d/e/1FAIpQLSeB-518Pec4B4ix26LHsfhogPfATKwaE-eavmG47VzcOZzC7w/viewform";
 
 var TABS = ["overview","venue","travel","explore","apps","rsvp"];
-function showTab(name, push){
+function showTab(name, push, shouldScroll){
   if (TABS.indexOf(name) === -1) name = "overview";
   TABS.forEach(function(t){
     document.getElementById("panel-" + t).classList.toggle("active", t === name);
@@ -737,7 +737,12 @@ function showTab(name, push){
   if (push !== false) {
     try { history.replaceState(null, "", "#" + name); } catch(e) {}
   }
-  window.scrollTo({top: document.querySelector(".tabbar").offsetTop - 2, behavior: "smooth"});
+  if (shouldScroll !== false) {
+    window.scrollTo({
+      top: document.querySelector(".tabbar").offsetTop - 2,
+      behavior: "smooth"
+    });
+  }
 }
 TABS.forEach(function(t){
   document.getElementById("tab-" + t).addEventListener("click", function(){ showTab(t); });
@@ -746,8 +751,8 @@ document.querySelectorAll("[data-goto]").forEach(function(el){
   el.addEventListener("click", function(){ showTab(el.getAttribute("data-goto")); });
 });
 var startTab = (location.hash || "").replace("#","");
-showTab(TABS.indexOf(startTab) > -1 ? startTab : "overview", false);
-window.scrollTo(0,0);
+showTab(TABS.indexOf(startTab) > -1 ? startTab : "overview", false, false);
+window.scrollTo({top: 0, left: 0, behavior: "auto"});
 
 /* Countdown to Feb 21, 2027 11:30 Asia/Shanghai (UTC+8) */
 var target = Date.UTC(2027, 1, 21, 3, 30, 0);
